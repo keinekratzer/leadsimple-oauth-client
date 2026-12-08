@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Showing Feedback Audit — OAuth callback</title></head><body><p id="status">Showing Feedback Audit — OAuth client callback. No business data is hosted here.</p><script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  if (!params.has('state') || (!params.has('code') && !params.has('error'))) return;
+  const target = new URL("https://script.google.com/macros/d/1vUowf-jI9TPYC97idpr5drz-tVfIRyF2cVLOzftUmeiy3DqP1Kyqth4w/usercallback");
+  for (const k of ['code','state','error','error_description','iss']) {
+    if (params.has(k)) target.searchParams.set(k, params.get(k));
+  }
+  history.replaceState(null, '', location.pathname);
+  document.getElementById('status').textContent = 'Returning to your Google Apps Script authorization callback…';
+  location.replace(target.href);
+})();
+</script></body></html>
