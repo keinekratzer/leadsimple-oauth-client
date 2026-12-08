@@ -1,0 +1,16 @@
+{
+  "client_id": "https://keinekratzer.github.io/leadsimple-oauth-client/client-metadata.json",
+  "client_name": "Showing Feedback Audit",
+  "redirect_uris": [
+    "https://script.google.com/macros/d/1vUowf-jI9TPYC97idpr5drz-tVfIRyF2cVLOzftUmeiy3DqP1Kyqth4w/usercallback"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none",
+  "scope": "connection properties workflows"
+}
